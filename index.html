@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="Solicita una cotización para comprar o vender USDT presencialmente y en efectivo en Medellín, Bogotá, Cali o Cúcuta.">
+  <title>Compra y venta presencial de USDT</title>
+
+  <style>
+    :root {
+      --navy: #101b2d;
+      --navy-soft: #17263c;
+      --green: #b9f277;
+      --green-dark: #8cc849;
+      --ink: #152238;
+      --muted: #637086;
+      --line: #e1e7ed;
+      --bg: #f5f7f9;
+      --white: #fff;
+      --radius: 20px;
+      --shadow: 0 16px 50px rgba(16, 27, 45, .10);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    button, input, select, textarea { font: inherit; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+      z-index: 100;
+      padding: 10px 14px;
+      color: var(--navy);
+      background: var(--white);
+    }
+
+    .topline {
+      color: #e8eef5;
+      background: #0b1422;
+      font-size: .82rem;
+    }
+
+    .topline-inner {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topline strong { color: var(--green); }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      color: var(--white);
+      background: rgba(16, 27, 45, .97);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--white);
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+      background: var(--green);
+      border-radius: 12px;
+      font-weight: 900;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: .92rem;
+    }
+
+    .nav a {
+      color: #d5deea;
+      text-decoration: none;
+    }
+
+    .nav a:hover { color: var(--green); }
+
+    .nav .nav-cta {
+      padding: 10px 16px;
+      color: var(--navy);
+      background: var(--green);
+      border-radius: 999px;
+      font-weight: 750;
+    }
+
+    .nav .nav-cta:hover {
+      color: var(--navy);
+      background: #c9fa8e;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 82% 24%, rgba(185, 242, 119, .13), transparent 28%),
+        linear-gradient(130deg, #101b2d 0%, #14253d 100%);
+      padding: 82px 0 76px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 58px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 18px;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(185,242,119,.12);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 680px;
+      margin-bottom: 20px;
+      font-size: clamp(2.5rem, 5vw, 4.3rem);
+      line-height: 1.04;
+      letter-spacing: -.055em;
+    }
+
+    h1 span { color: var(--green); }
+
+    .hero-copy {
+      max-width: 630px;
+      margin-bottom: 28px;
+      color: #c5d0df;
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      color: var(--navy);
+      background: var(--green);
+    }
+
+    .btn-primary:hover { background: #c9fa8e; }
+
+    .btn-outline {
+      color: var(--white);
+      background: transparent;
+      border-color: rgba(255,255,255,.28);
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,.08); }
+
+    .hero-note {
+      max-width: 610px;
+      color: #aab8ca;
+      font-size: .88rem;
+    }
+
+    .operation-card {
+      padding: 27px;
+      color: var(--ink);
+      background: var(--white);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 24px;
+      box-shadow: 0 26px 70px rgba(0,0,0,.2);
+    }
+
+    .operation-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .operation-card-top span:first-child {
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .status-pill {
+      padding: 6px 10px;
+      color: #466e1d;
+      background: #eef9df;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 800;
+    }
+
+    .operation-card h2 {
+      margin: 22px 0 18px;
+      font-size: 1.5rem;
+      letter-spacing: -.03em;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: .92rem;
+    }
+
+    .detail-row span { color: var(--muted); }
+    .detail-row strong { text-align: right; }
+
+    .card-footnote {
+      margin: 17px 0 0;
+      color: var(--muted);
+      font-size: .83rem;
+    }
+
+    .section { padding: 78px 0; }
+
+    .section-heading {
+      max-width: 690px;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      margin-bottom: 10px;
+      color: #5d8c2e;
+      font-size: .78rem;
+      font-weight: 850;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+    }
+
+    .section-heading p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .cities-section { background: var(--bg); }
+
+    .city-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .city-card {
+      min-height: 190px;
+      padding: 22px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .city-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .city-number {
+      display: inline-block;
+      margin-bottom: 16px;
+      color: #719d3e;
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+
+    .city-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .city-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .process-card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    .process-number {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 19px;
+      color: var(--navy);
+      background: var(--green);
+      border-radius: 13px;
+      font-weight: 900;
+    }
+
+    .process-card h3 {
+      margin-bottom: 9px;
+      font-size: 1.12rem;
+    }
+
+    .process-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .quote-section { background: var(--bg); }
+
+    .form-layout {
+      display: grid;
+      grid-template-columns: 1.18fr .82fr;
+      align-items: start;
+      gap: 22px;
+    }
+
+    .quote-form {
+      padding: 30px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-heading { margin-bottom: 24px; }
+
+    .form-heading h3 {
+      margin-bottom: 6px;
+      font-size: 1.45rem;
+      letter-spacing: -.03em;
+    }
+
+    .form-heading p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .field { margin-bottom: 17px; }
+
+    .field > label,
+    .field-label {
+      display: block;
+      margin-bottom: 7px;
+      color: #29374d;
+      font-size: .88rem;
+      font-weight: 750;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 13px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #d5dde6;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: #86bd48;
+      box-shadow: 0 0 0 3px rgba(185,242,119,.25);
+    }
+
+    .textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .choice {
+      position: relative;
+      display: block;
+      cursor: pointer;
+    }
+
+    .choice input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .choice span {
+      min-height: 47px;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      color: #536177;
+      background: #fff;
+      border: 1px solid #d5dde6;
+      border-radius: 10px;
+      font-size: .9rem;
+      font-weight: 750;
+    }
+
+    .choice input:checked + span {
+      color: #36581c;
+      background: #f3fae9;
+      border-color: #9bd35f;
+    }
+
+    .choice input:focus-visible + span {
+      outline: 3px solid rgba(117, 168, 57, .35);
+      outline-offset: 2px;
+    }
+
+    .amount-row {
+      display: grid;
+      grid-template-columns: 1fr 115px;
+      gap: 9px;
+    }
+
+    .help-text {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 17px 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .consent input {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+      margin-top: 2px;
+      accent-color: #77ae3d;
+    }
+
+    .consent a { color: #456d22; }
+
+    .submit-btn {
+      width: 100%;
+      border: 0;
+      font-size: .98rem;
+    }
+
+    .form-disclaimer {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    .info-panel {
+      padding: 26px;
+      color: var(--white);
+      background: var(--navy);
+      border-radius: 22px;
+    }
+
+    .info-panel .section-kicker { color: var(--green); }
+
+    .info-panel h3 {
+      margin-bottom: 18px;
+      font-size: 1.35rem;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 14px;
+      margin: 0 0 23px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .info-list li {
+      display: flex;
+      gap: 10px;
+      color: #d2dce8;
+      font-size: .9rem;
+    }
+
+    .info-list li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .config-details {
+      padding-top: 17px;
+      border-top: 1px solid rgba(255,255,255,.16);
+    }
+
+    .config-details p {
+      margin: 0 0 13px;
+      color: #c3cedc;
+      font-size: .84rem;
+    }
+
+    .config-details strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--white);
+      font-size: .8rem;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 11px;
+    }
+
+    .faq-list details {
+      padding: 18px 20px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .faq-list summary {
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .faq-list details p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .risk-box {
+      margin-top: 26px;
+      padding: 19px 21px;
+      color: #493c18;
+      background: #fff8e8;
+      border: 1px solid #f0dfae;
+      border-radius: 14px;
+      font-size: .9rem;
+    }
+
+    .risk-box strong { color: #322811; }
+
+    .bottom-cta {
+      padding: 48px 30px;
+      color: var(--white);
+      background: var(--navy);
+      border-radius: 22px;
+      text-align: center;
+    }
+
+    .bottom-cta h2 {
+      margin-bottom: 10px;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      letter-spacing: -.04em;
+    }
+
+    .bottom-cta p {
+      max-width: 620px;
+      margin: 0 auto 20px;
+      color: #c5d0df;
+    }
+
+    .footer {
+      padding: 32px 0;
+      color: #bac5d3;
+      background: #0b1422;
+      font-size: .83rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .footer p { margin-bottom: 7px; }
+
+    .privacy-copy {
+      max-width: 720px;
+      color: #9eacbd;
+    }
+
+    .footer a { color: var(--green); }
+
+    @media (max-width: 850px) {
+      .hero-grid { gap: 35px; }
+      .city-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-layout { grid-template-columns: 1fr; }
+      .info-panel { order: 2; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(100% - 28px, 560px); }
+      .topline-inner { justify-content: center; text-align: center; }
+      .topline-inner span:last-child { display: none; }
+      .header-inner { min-height: 66px; }
+      .nav { gap: 0; }
+      .nav a:not(.nav-cta) { display: none; }
+      .nav .nav-cta { padding: 9px 12px; font-size: .82rem; }
+      .hero { padding: 59px 0 55px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-copy { font-size: 1rem; }
+      .operation-card { padding: 22px; }
+      .section { padding: 58px 0; }
+      .city-grid, .process-grid { grid-template-columns: 1fr; }
+      .city-card { min-height: auto; }
+      .quote-form { padding: 22px 17px; }
+      .info-panel { padding: 22px; }
+      .footer-grid { display: block; }
+      .footer-grid > div + div { margin-top: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="topline">
+    <div class="container topline-inner">
+      <span><strong>Atención presencial</strong> · COP en efectivo</span>
+      <span>Medellín · Bogotá · Cali · Cúcuta</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand-mark">U</span>
+        <span data-business-name>Tu casa de cambio</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#ciudades">Ciudades</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+        <a class="nav-cta" href="#cotizar">Solicitar cotización</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Compra y venta presencial de USDT</div>
+          <h1>USDT y pesos, <span>cara a cara.</span></h1>
+          <p class="hero-copy">
+            Solicita una cotización para atención en Medellín, Bogotá, Cali o Cúcuta.
+            La operación con pesos colombianos se realiza presencialmente y en efectivo.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#cotizar" data-operation="Comprar USDT">
+              Comprar USDT <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-outline" href="#cotizar" data-operation="Vender USDT">
+              Vender USDT <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <p class="hero-note">
+            La tasa, las comisiones, la red, la disponibilidad y el punto de atención
+            se confirman antes de cada operación. Esta página no publica cotizaciones automáticas.
+          </p>
+        </div>
+
+        <div class="operation-card" aria-label="Resumen del servicio">
+          <div class="operation-card-top">
+            <span>Modalidad del servicio</span>
+            <span class="status-pill">Cotización manual</span>
+          </div>
+
+          <h2>Una operación, condiciones claras.</h2>
+
+          <div class="detail-row">
+            <span>Atención</span>
+            <strong>Presencial</strong>
+          </div>
+          <div class="detail-row">
+            <span>Pesos colombianos</span>
+            <strong>Efectivo</strong>
+          </div>
+          <div class="detail-row">
+            <span>USDT</span>
+            <strong>Red confirmada antes de operar</strong>
+          </div>
+          <div class="detail-row">
+            <span>Ciudades</span>
+            <strong>4 ciudades principales</strong>
+          </div>
+
+          <p class="card-footnote">
+            No entregues efectivo ni envíes USDT hasta confirmar el monto final,
+            la red y el punto de atención con el canal oficial.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cities-section" id="ciudades">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Cobertura presencial</div>
+          <h2>Atención en cuatro ciudades</h2>
+          <p>
+            Confirma la dirección exacta, el horario y la disponibilidad antes
+            de desplazarte a un punto de atención.
+          </p>
+        </div>
+
+        <div class="city-grid">
+          <article class="city-card">
+            <span class="city-number">01 · ANTIOQUIA</span>
+            <h3>Medellín</h3>
+            <p>Consulta por WhatsApp el punto de atención y el horario.</p>
+          </article>
+          <article class="city-card">
+            <span class="city-number">02 · CUNDINAMARCA</span>
+            <h3>Bogotá</h3>
+            <p>Consulta por WhatsApp el punto de atención y el horario.</p>
+          </article>
+          <article class="city-card">
+            <span class="city-number">03 · VALLE DEL CAUCA</span>
+            <h3>Cali</h3>
+            <p>Consulta por WhatsApp el punto de atención y el horario.</p>
+          </article>
+          <article class="city-card">
+            <span class="city-number">04 · NORTE DE SANTANDER</span>
+            <h3>Cúcuta</h3>
+            <p>Consulta por WhatsApp el punto de atención y el horario.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">El proceso</div>
+          <h2>¿Cómo funciona?</h2>
+          <p>Primero se confirman las condiciones; después se coordina la atención presencial.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <div class="process-number">1</div>
+            <h3>Solicita una cotización</h3>
+            <p>Indica si quieres comprar o vender, el monto aproximado y la ciudad.</p>
+          </article>
+          <article class="process-card">
+            <div class="process-number">2</div>
+            <h3>Confirma las condiciones</h3>
+            <p>Un asesor confirma la tasa, las comisiones, la red admitida, la disponibilidad y el punto.</p>
+          </article>
+          <article class="process-card">
+            <div class="process-number">3</div>
+            <h3>Coordina la operación presencial</h3>
+            <p>La parte en pesos se entrega o recibe en efectivo. La transferencia de USDT se coordina por la red confirmada.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quote-section" id="cotizar">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Atención por WhatsApp</div>
+          <h2>Solicita una cotización</h2>
+          <p>
+            Completa los datos básicos. Se abrirá WhatsApp con un mensaje que podrás
+            revisar antes de enviarlo.
+          </p>
+        </div>
+
+        <div class="form-layout">
+          <form class="quote-form" id="quoteForm">
+            <div class="form-heading">
+              <h3>Cuéntanos qué necesitas</h3>
+              <p>Esta solicitud no fija una tasa ni confirma una operación.</p>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Tipo de operación</span>
+              <div class="choice-row">
+                <label class="choice">
+                  <input type="radio" name="operation" value="Comprar USDT" checked required>
+                  <span>Quiero comprar</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="operation" value="Vender USDT" required>
+                  <span>Quiero vender</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="clientName">Nombre</label>
+              <input class="input" id="clientName" name="name" type="text"
+                     autocomplete="name" maxlength="70" required>
+            </div>
+
+            <div class="field">
+              <label for="clientWhatsapp">Tu número de WhatsApp</label>
+              <input class="input" id="clientWhatsapp" name="clientWhatsapp" type="tel"
+                     autocomplete="tel" maxlength="25" placeholder="Ej. +57 300 000 0000" required>
+            </div>
+
+            <div class="field">
+              <label for="city">Ciudad donde deseas la atención</label>
+              <select class="select" id="city" name="city" required>
+                <option value="">Selecciona una ciudad</option>
+                <option>Medellín</option>
+                <option>Bogotá</option>
+                <option>Cali</option>
+                <option>Cúcuta</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="amount">Monto o cantidad aproximada</label>
+              <div class="amount-row">
+                <input class="input" id="amount" name="amount" type="number"
+                       inputmode="decimal" min="0.000001" step="any" required>
+                <select class="select" id="amountUnit" name="amountUnit" aria-label="Unidad del monto">
+                  <option value="COP">COP</option>
+                  <option value="USDT">USDT</option>
+                </select>
+              </div>
+              <span class="help-text">Es un valor aproximado; el monto final se confirma contigo.</span>
+            </div>
+
+            <div class="field">
+              <label for="network">Red de USDT, si la conoces</label>
+              <input class="input" id="network" name="network" type="text"
+                     maxlength="60" placeholder="Escribe la red o indica que necesitas confirmarla">
+              <span class="help-text" id="networkText">
+                Confirma las redes admitidas antes de transferir.
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="note">Comentario opcional</label>
+              <textarea class="textarea" id="note" name="note" maxlength="300"
+                        placeholder="No incluyas claves, frases semilla ni información sensible."></textarea>
+            </div>
+
+            <label class="consent">
+              <input type="checkbox" id="consent" required>
+              <span>
+                Entiendo que se abrirá un mensaje prellenado en WhatsApp y que debo
+                enviarlo yo. Acepto que me contacten para responder esta solicitud.
+                <a href="#privacidad">Aviso de privacidad</a>.
+              </span>
+            </label>
+
+            <button class="btn btn-primary submit-btn" type="submit">
+              Continuar a WhatsApp <span aria-hidden="true">→</span>
+            </button>
+
+            <p class="form-disclaimer">
+              El mensaje no se enviará hasta que lo confirmes en WhatsApp.
+            </p>
+          </form>
+
+          <aside class="info-panel">
+            <div class="section-kicker">Antes de confirmar</div>
+            <h3>Revisa las condiciones de la operación</h3>
+
+            <ul class="info-list">
+              <li>Ciudad y punto presencial acordado.</li>
+              <li>Monto final y vigencia de la cotización.</li>
+              <li>Comisiones y otros costos, si aplican.</li>
+              <li>Red admitida y dirección correcta para USDT.</li>
+              <li>Disponibilidad y horario de atención.</li>
+            </ul>
+
+            <div class="config-details">
+              <p><strong>Comisiones y tasa</strong><span id="feesText"></span></p>
+              <p><strong>Montos mínimos y máximos</strong><span id="limitsText"></span></p>
+              <p><strong>Horario</strong><span id="hoursText"></span></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preguntas">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Información importante</div>
+          <h2>Preguntas frecuentes</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>¿La página muestra la tasa de cambio en tiempo real?</summary>
+            <p>
+              No. La cotización se confirma manualmente con un asesor según el monto,
+              la disponibilidad y las condiciones vigentes. Pregunta por su vigencia
+              antes de desplazarte.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Cómo se realiza la operación con efectivo?</summary>
+            <p>
+              La parte en pesos colombianos se entrega o recibe en efectivo durante
+              la atención presencial. La parte en USDT se realiza por la red y hacia
+              la dirección confirmadas. Aclara el monto, la dirección y el orden de
+              la operación antes de ejecutarla.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Dónde se realiza la atención?</summary>
+            <p>
+              Hay atención en Medellín, Bogotá, Cali y Cúcuta. Confirma la dirección
+              exacta, el horario y la disponibilidad directamente por el canal oficial
+              antes de viajar.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Qué red de USDT puedo utilizar?</summary>
+            <p id="faqNetworks">
+              Confirma con un asesor qué redes se aceptan para la operación. No envíes
+              USDT hasta confirmar la red y la dirección; las transferencias en blockchain
+              pueden ser irreversibles.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿USDT es una inversión garantizada o una cuenta bancaria?</summary>
+            <p>
+              No. USDT es un activo digital y no debe presentarse como una inversión
+              con rendimiento garantizado ni como un depósito bancario. Infórmate sobre
+              los riesgos antes de operar.
+            </p>
+          </details>
+        </div>
+
+        <div class="risk-box">
+          <strong>Precaución:</strong> no compartas claves privadas ni frases semilla.
+          No envíes USDT ni entregues efectivo antes de confirmar la identidad del
+          contacto, el punto, la tasa, las comisiones y las condiciones de la operación.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="bottom-cta">
+          <h2>¿Quieres comprar o vender USDT?</h2>
+          <p>
+            Cuéntanos el monto aproximado y la ciudad. Un asesor confirmará las
+            condiciones antes de coordinar la atención presencial.
+          </p>
+          <a class="btn btn-primary" href="#cotizar">Solicitar cotización</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="privacidad">
+    <div class="container footer-grid">
+      <div>
+        <p><strong data-business-name>Tu casa de cambio</strong></p>
+        <p>Atención presencial en Medellín, Bogotá, Cali y Cúcuta.</p>
+      </div>
+      <div class="privacy-copy">
+        <p>
+          <strong>Aviso de privacidad:</strong> al continuar, el formulario prepara
+          un mensaje para WhatsApp; esta página no lo guarda en una base de datos.
+          Antes de publicar, completa aquí los datos del responsable y enlaza la
+          política de tratamiento de datos correspondiente.
+        </p>
+        <p>USDT es un activo digital. La cotización y las condiciones se confirman antes de operar.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /*
+      EDITA estos valores antes de publicar:
+      - businessName: nombre comercial real.
+      - whatsappNumber: indicativo de país + número, solo dígitos.
+        Ejemplo de formato colombiano: 57 seguido de los 10 dígitos del celular.
+      - hours, fees, limits y networks: publica solo información verdadera.
+    */
+    const CONFIG = {
+      businessName: "Tu casa de cambio",
+      whatsappNumber: "573245596973",
+      hours: "Confirma el horario y la disponibilidad antes de desplazarte.",
+      fees: "La tasa y las comisiones se confirman antes de operar.",
+      limits: "Consulta los montos mínimos y máximos por WhatsApp.",
+      networks: "Confirma las redes admitidas antes de transferir."
+    };
+
+    document.querySelectorAll("[data-business-name]").forEach((element) => {
+      element.textContent = CONFIG.businessName;
+    });
+
+    document.title = CONFIG.businessName + " | Compra y venta presencial de USDT";
+    document.getElementById("hoursText").textContent = CONFIG.hours;
+    document.getElementById("feesText").textContent = CONFIG.fees;
+    document.getElementById("limitsText").textContent = CONFIG.limits;
+    document.getElementById("networkText").textContent = CONFIG.networks;
+    document.getElementById("faqNetworks").textContent =
+      CONFIG.networks + " No envíes USDT hasta confirmar la red y la dirección.";
+
+    const amountUnit = document.getElementById("amountUnit");
+
+    function setOperation(operation) {
+      const radio = document.querySelector(
+        'input[name="operation"][value="' + operation + '"]'
+      );
+
+      if (radio) radio.checked = true;
+
+      amountUnit.value = operation === "Comprar USDT" ? "COP" : "USDT";
+    }
+
+    document.querySelectorAll("[data-operation]").forEach((element) => {
+      element.addEventListener("click", () => {
+        setOperation(element.dataset.operation);
+      });
+    });
+
+    document.querySelectorAll('input[name="operation"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        if (radio.checked) setOperation(radio.value);
+      });
+    });
+
+    document.getElementById("quoteForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const phone = CONFIG.whatsappNumber.replace(/\D/g, "");
+
+      if (phone.length < 10 || CONFIG.whatsappNumber.includes("X")) {
+        alert("Antes de publicar, reemplaza el número de WhatsApp en la sección CONFIG del código.");
+        return;
+      }
+
+      const form = new FormData(event.currentTarget);
+      const operation = form.get("operation");
+      const name = form.get("name").trim();
+      const clientWhatsapp = form.get("clientWhatsapp").trim();
+      const city = form.get("city");
+      const amount = form.get("amount");
+      const unit = form.get("amountUnit");
+      const network = form.get("network").trim() || "Necesito confirmar la red";
+      const note = form.get("note").trim() || "Sin comentario";
+
+      const message = [
+        "Hola, " + CONFIG.businessName + ". Quiero solicitar una cotización.",
+        "Nombre: " + name,
+        "Operación: " + operation,
+        "Ciudad: " + city,
+        "Monto aproximado: " + amount + " " + unit,
+        "Red de USDT: " + network,
+        "Mi WhatsApp: " + clientWhatsapp,
+        "Comentario: " + note
+      ].join("\n");
+
+      const whatsappUrl =
+        "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
